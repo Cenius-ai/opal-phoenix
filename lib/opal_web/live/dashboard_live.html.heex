@@ -1,0 +1,95 @@
+<div>
+  <!-- Page heading -->
+  <div class="mb-6">
+    <h1 class="text-2xl font-display font-bold text-fg">Dashboard</h1>
+    <p class="text-muted text-sm mt-1">Track your bills and stay ahead of due dates.</p>
+  </div>
+
+  <!-- Stats row — responsive: stack on mobile, 3-col on md+ -->
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+    <div class="bg-card border border-hairline rounded-sm p-4 text-center">
+      <dt class="text-xs font-medium text-muted uppercase tracking-wider">Overdue</dt>
+      <dd class={"text-xl font-display font-bold mt-0.5 #{if @overdue_count > 0, do: "text-red-400", else: "text-fg"}"}><%= @overdue_count %></dd>
+    </div>
+    <div class="bg-card border border-hairline rounded-sm p-4 text-center">
+      <dt class="text-xs font-medium text-muted uppercase tracking-wider">Upcoming</dt>
+      <dd class="text-xl font-display font-bold text-fg mt-0.5"><%= @upcoming_count %></dd>
+    </div>
+    <div class="bg-card border border-hairline rounded-sm p-4 text-center">
+      <dt class="text-xs font-medium text-muted uppercase tracking-wider">Paid This Month</dt>
+      <dd class="text-xl font-display font-bold text-emerald-400 mt-0.5"><%= @paid_count %></dd>
+    </div>
+  </div>
+
+  <!-- Action bar -->
+  <div class="flex items-center justify-between mb-4">
+    <h2 class="text-sm font-semibold text-muted uppercase tracking-wider">Active Bills</h2>
+    <a href="/bills/new" class="inline-flex items-center gap-1.5 px-4 py-3 bg-accent text-white rounded-sm text-sm font-medium hover:opacity-90 transition-opacity no-underline min-h-[44px]">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+      Add Bill
+    </a>
+  </div>
+
+  <!-- Bill list -->
+  <%= if Enum.empty?(@bills) do %>
+    <div class="bg-card border border-hairline rounded-sm p-10 text-center">
+      <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mx-auto text-muted mb-4"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M8 7h8"/><path d="M8 11h5"/><path d="M8 15h6"/></svg>
+      <p class="text-muted text-sm mb-3">No bills yet. Start by adding your first bill.</p>
+      <a href="/bills/new" class="inline-flex items-center px-4 py-3 bg-accent text-white rounded-sm text-sm font-medium hover:opacity-90 transition-opacity no-underline min-h-[44px]">Add your first bill</a>
+    </div>
+  <% else %>
+    <div class="flex flex-col gap-2">
+      <%= for bill <- @bills do %>
+        <div class="bg-card border border-hairline rounded-sm p-4 flex items-center justify-between gap-3 group hover:border-accent/30 transition-colors">
+          <a href={"/bills/#{bill.id}"} class="flex-1 min-w-0 no-underline">
+            <div class="flex items-center gap-3">
+              <div class={"w-2 h-2 rounded-full flex-shrink-0 #{status_dot_class(bill.status)}"}></div>
+              <div class="min-w-0">
+                <p class="text-sm font-medium text-fg truncate"><%= bill.name %></p>
+                <div class="flex items-center gap-2 mt-0.5">
+                  <span class="text-xs text-muted"><%= format_date(bill.due_date) %></span>
+                  <span class="text-xs text-muted">&middot;</span>
+                  <span class="text-xs text-muted"><%= recurrence_label(bill.recurrence) %></span>
+                  <%= if bill.category do %>
+                    <span class="text-xs text-muted">&middot;</span>
+                    <span class="text-xs text-muted capitalize"><%= bill.category %></span>
+                  <% end %>
+                </div>
+              </div>
+            </div>
+          </a>
+          <div class="flex items-center gap-1 flex-shrink-0">
+            <span class="text-sm font-semibold text-fg tabular-nums mr-2"><%= format_currency(bill.amount) %></span>
+            <%= status_badge(assigns |> Map.put(:status, bill.status)) %>
+            <%= if bill.status != "paid" do %>
+              <button
+                phx-click="pay"
+                phx-value-id={bill.id}
+                class="ml-1 p-2 rounded-sm text-emerald-400 hover:bg-emerald-500/10 transition-colors cursor-pointer opacity-0 group-hover:opacity-100 focus:opacity-100 min-w-[44px] min-h-[44px] inline-flex items-center justify-center"
+                aria-label="Mark as paid"
+                title="Mark as paid"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+            <% end %>
+            <div class="relative opacity-0 group-hover:opacity-100 focus-within:opacity-100">
+              <a href={"/bills/#{bill.id}/edit"} class="p-2 rounded-sm text-muted hover:text-fg hover:bg-muted/50 transition-colors inline-flex items-center justify-center min-w-[44px] min-h-[44px]" aria-label="Edit" title="Edit">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+              </a>
+            </div>
+            <button
+              phx-click="delete"
+              phx-value-id={bill.id}
+              data-confirm={~s(Delete "#{bill.name}"?)}
+              class="p-2 rounded-sm text-muted hover:text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer opacity-0 group-hover:opacity-100 focus:opacity-100 inline-flex items-center justify-center min-w-[44px] min-h-[44px]"
+              aria-label="Delete"
+              title="Delete"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+            </button>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+</div>

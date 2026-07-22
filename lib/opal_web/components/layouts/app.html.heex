@@ -1,0 +1,59 @@
+<div class="flex flex-col min-h-screen">
+  <!-- Top header bar -->
+  <header class="sticky top-0 z-30 bg-surface/80 backdrop-blur-md border-b border-hairline px-4 py-3 flex items-center justify-between">
+    <a href="/" class="flex items-center gap-2 no-underline">
+      <span class="text-2xl font-display font-bold tracking-tight text-accent">◆</span>
+      <span class="text-xl font-display font-bold text-fg">Opal</span>
+    </a>
+    <nav class="flex items-center gap-1">
+      <a href="/settings" class="p-2 rounded-sm text-muted hover:text-fg hover:bg-muted/50 transition-colors min-h-[44px] min-w-[44px] inline-flex items-center justify-center" aria-label="Settings">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </a>
+    </nav>
+  </header>
+
+  <!-- Main content area — centered 68-72ch column -->
+  <main class="flex-1 px-4 py-6 md:px-8 md:py-8 max-w-2xl mx-auto w-full">
+    <%= @inner_content %>
+  </main>
+
+  <!-- Bottom tab navigation (mobile-first) -->
+  <nav class="sticky bottom-0 z-30 bg-surface/90 backdrop-blur-md border-t border-hairline md:static md:border-t-0 md:border-b md:mb-0">
+    <div class="flex justify-around md:justify-center md:gap-8 max-w-2xl mx-auto">
+      <a href="/"
+         class="flex flex-col items-center gap-0.5 py-2 px-3 text-xs font-medium text-muted hover:text-accent transition-colors no-underline min-h-[44px]"
+         aria-label="Dashboard">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+        <span>Home</span>
+      </a>
+      <a href="/bills/new"
+         class="flex flex-col items-center gap-0.5 py-2 px-3 text-xs font-medium text-muted hover:text-accent transition-colors no-underline min-h-[44px]"
+         aria-label="Add Bill">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v12"/></svg>
+        <span>Add Bill</span>
+      </a>
+      <a href="/settings"
+         class="flex flex-col items-center gap-0.5 py-2 px-3 text-xs font-medium text-muted hover:text-accent transition-colors no-underline md:hidden min-h-[44px]"
+         aria-label="Settings">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <span>Settings</span>
+      </a>
+    </div>
+  </nav>
+</div>
+
+<%= if @flash["info"] do %>
+  <div class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-accent text-white px-5 py-3 rounded-sm shadow-lg text-sm font-medium animate-slide-up"
+       phx-hook="FlashAutoHide"
+       id="flash-info">
+    <%= @flash["info"] %>
+  </div>
+<% end %>
+
+<%= if @flash["error"] do %>
+  <div class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-red-600 text-white px-5 py-3 rounded-sm shadow-lg text-sm font-medium animate-slide-up"
+       phx-hook="FlashAutoHide"
+       id="flash-error">
+    <%= @flash["error"] %>
+  </div>
+<% end %>
