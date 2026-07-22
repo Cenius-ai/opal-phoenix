@@ -1,0 +1,22 @@
+# Mix
+/_build/
+/deps/
+/*.ez
+
+# Database
+*.db
+*.db-*
+*.db-wal
+*.db-shm
+
+# Environment
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
