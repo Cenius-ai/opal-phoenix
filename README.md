@@ -1,6 +1,7 @@
 # Opal — Elixir/Phoenix personal finance tracker reference implementation
 
-**Opal** is a free, open-source personal finance tracker built with Elixir/Phoenix. Opal is a personal bill reminder app built with Phoenix (Elixir) for a single user. Run it locally, deploy it as a self-hosted personal finance tracker, or [remix it on cenius.ai](https://cenius.ai/marketplace/p/opal-2?ref=gh&utm_campaign=opal-phoenix) to make it your own — the whole application (code, design, seeded demo data) ships in this repository under the Apache-2.0 license.
+**Opal** is Apache-2.0-licensed and fully open-source: a personal finance tracker written in Elixir/Phoenix that you can run, modify, and ship commercially without restrictions. Opal is a personal bill reminder app built with Phoenix (Elixir) for a single user. Grab Opal from this repo and self-host it, or [remix it on cenius.ai](https://cenius.ai/marketplace/p/opal-2?ref=gh&utm_campaign=opal-phoenix) — the platform grants full rebrand rights on every change.
+
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE) ![Stack](https://img.shields.io/badge/Stack-Elixir%2FPhoenix-3b82f6) [![Built with cenius.ai](https://img.shields.io/badge/Built%20with-cenius.ai-8b5cf6)](https://cenius.ai)
 
@@ -16,11 +17,23 @@ _Local clone? See [Quick start](#quick-start) below. cenius.ai is the zero-setup
 
 ![Opal demo — personal finance tracker built with Elixir/Phoenix](.github/media/hero_flagship.gif)
 
-▶ **[Watch the full demo video](https://cenius.ai/marketplace/p/opal-2?ref=gh&utm_campaign=opal-phoenix)** — the complete walkthrough, playing on the project's cenius.ai page · [MP4 file](.github/media/demo.mp4)
+📽 **[Watch the walkthrough](https://cenius.ai/marketplace/p/opal-2?ref=gh&utm_campaign=opal-phoenix)** — plays on cenius.ai · [MP4 file](.github/media/demo.mp4)
 
 ## Screenshots
 
 <img src=".github/media/shot-1.png" width="32%" alt="Opal personal finance tracker screenshot 1"/> <img src=".github/media/shot-2.png" width="32%" alt="Opal personal finance tracker screenshot 2"/> <img src=".github/media/shot-3.png" width="32%" alt="Opal personal finance tracker screenshot 3"/>
+
+## Quick start
+
+```bash
+./install.sh   # installs dependencies + seeds demo data
+```
+
+See [`INSTALL.md`](INSTALL.md) for full setup and usage instructions.
+
+## Architecture
+
+Folder layout: `config/`, `lib/`, `priv/`. The setup script (`install.sh`) installs runtime dependencies and loads a starter dataset so the app is immediately usable. Built in Elixir/Phoenix (56 files). Step-by-step setup guide: [`INSTALL.md`](INSTALL.md).
 
 ## Features
 
@@ -32,14 +45,6 @@ _Local clone? See [Quick start](#quick-start) below. cenius.ai is the zero-setup
 - Dark mode toggle
 - Responsive design
 - Seeded demo data
-
-## Quick start
-
-```bash
-./install.sh   # installs dependencies + seeds demo data
-```
-
-See [`INSTALL.md`](INSTALL.md) for full setup and usage instructions.
 
 ## Usage guide
 
@@ -74,31 +79,27 @@ After installation, start the development server with `mix phx.server` and open 
 
 _Full guide: [`USAGE.md`](USAGE.md)_
 
-## Architecture
-
-Elixir/Phoenix application, delivered as a complete, runnable project (56 files). Top-level layout: `config/`, `lib/`, `priv/`. `install.sh` provisions dependencies and seeds demo data, so the app boots with something to show. Setup details live in [`INSTALL.md`](INSTALL.md).
-
 ## FAQ
 
-### How do I self-host Opal?
+### Can I deploy Opal on my own infrastructure?
 
-`git clone` + `./install.sh` gets you a running instance — the install script provisions dependencies and demo data. Full steps live in [`INSTALL.md`](INSTALL.md); nothing external is needed to try it.
+It runs entirely on your own machine. Clone, run `./install.sh`, and follow [`INSTALL.md`](INSTALL.md) — the whole stack is in this repo, no external dependencies required.
 
-### Can I rebrand or white-label Opal?
+### Can I remove the Opal name and use my own?
 
 Yes — and the easiest way is [remixing it on cenius.ai](https://cenius.ai/marketplace/p/opal-2?ref=gh&utm_campaign=opal-phoenix): modifications made on the platform come with full rebrand and relicense rights over your derivative.
 
-### Can I change Opal without writing code?
+### Which technology stack does Opal use?
+
+Elixir/Phoenix end-to-end. Every file you need to run the app is here in this repository — code, configuration, seed data. Highlights include view upcoming bills.
+
+### Can non-developers customise Opal?
 
 Open it on [cenius.ai](https://cenius.ai/marketplace/p/opal-2?ref=gh&utm_campaign=opal-phoenix) and describe the changes you want in plain English — the platform modifies the app and gives you a new, downloadable build.
 
-### Which technology stack does Opal use?
+### Can I build a business on Opal?
 
-Elixir/Phoenix. The full source in this repository is exactly what the app runs. Highlights include view upcoming bills.
-
-### Is Opal free for commercial use?
-
-Yes — it ships under the Apache-2.0 license, which permits commercial use, modification and redistribution. The full text is in [LICENSE](LICENSE).
+Yes — Apache-2.0-licensed, so commercial use, modification, and distribution are all permitted. Read the full terms in [LICENSE](LICENSE).
 
 ## License & rebranding
 
